@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="invoice_report_add_dni" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='address_not_same_as_shipping']//span[@t-field='o.partner_id.vat']" position="after">
+            <t t-if="o.partner_id.dni_nr">
+                <div>DNI/Passport Nr:
+                    <span t-field="o.partner_id.dni_nr"/>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@name='address_same_as_shipping']//span[@t-field='o.partner_id.vat']" position="after">
+            <t t-if="o.partner_id.dni_nr">
+                <div>DNI/Passport Nr:
+                    <span t-field="o.partner_id.dni_nr"/>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@name='no_shipping']//span[@t-field='o.partner_id.vat']" position="after">
+            <t t-if="o.partner_id.dni_nr">
+                <div>DNI/Passport Nr:
+                    <span t-field="o.partner_id.dni_nr"/>
+                </div>
+            </t>
+        </xpath>
+
+    </template>
+</odoo>
